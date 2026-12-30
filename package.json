@@ -1,0 +1,27 @@
+{
+  "name": "bun-elysia-react-monorepo",
+  "version": "0.0.0",
+  "private": true,
+  "packageManager": "bun@1.5.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently --kill-others --names api,web --prefix-colors cyan,magenta \"bun run dev:api\" \"bun run dev:web\"",
+    "dev:api": "bun run --filter '@repo/api' dev",
+    "dev:web": "bun run --filter '@repo/web' dev",
+    "build": "bun run --filter '*' build",
+    "typecheck": "bun run --filter '*' typecheck",
+    "start:api": "bun run --filter '@repo/api' start",
+    "db:generate": "bun run --filter '@repo/api' db:generate",
+    "db:push": "bun run --filter '@repo/api' db:push",
+    "db:studio": "bun run --filter '@repo/api' db:studio"
+  },
+  "engines": {
+    "bun": ">=1.5.0"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

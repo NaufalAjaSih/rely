@@ -1,0 +1,50 @@
+import { Fragment } from 'react'
+import { Link } from 'react-router'
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from '@/components/ui/breadcrumb'
+
+export type BreadcrumbItemType = {
+  title: string
+  href?: string
+}
+
+export function Breadcrumbs({
+  breadcrumbs,
+}: {
+  breadcrumbs: BreadcrumbItemType[]
+}) {
+  return (
+    <>
+      {breadcrumbs.length > 0 && (
+        <Breadcrumb>
+          <BreadcrumbList>
+            {breadcrumbs.map((item, index) => {
+              const isLast = index === breadcrumbs.length - 1
+
+              return (
+                <Fragment key={`${item.title}-${index}`}>
+                  <BreadcrumbItem>
+                    {isLast || !item.href ? (
+                      <BreadcrumbPage>{item.title}</BreadcrumbPage>
+                    ) : (
+                      <BreadcrumbLink render={<Link to={item.href} />}>
+                        {item.title}
+                      </BreadcrumbLink>
+                    )}
+                  </BreadcrumbItem>
+                  {!isLast && <BreadcrumbSeparator />}
+                </Fragment>
+              )
+            })}
+          </BreadcrumbList>
+        </Breadcrumb>
+      )}
+    </>
+  )
+}
